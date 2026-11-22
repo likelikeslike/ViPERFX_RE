@@ -81,15 +81,15 @@ The non-AIDL driver is `libv4a_re.so`. It receives parameters over the classic `
 #### 1. Check if the driver is loaded
 
 ```bash
-adb logcat -d -s 'ViPER4Android:*' | grep -E 'Welcome|version|created'
+adb logcat -d -s 'ViPER:*' | grep -E 'Welcome|version|created'
 ```
 
 Expected (the version line must match the module you flashed):
 
 ```bash
-ViPER4Android: Welcome to ViPER FX
-ViPER4Android: Current version is ...
-ViPER4Android: ViperContext created
+ViPER: Welcome to ViPER FX
+ViPER: Current version is ...
+ViPER: ViperContext created
 ```
 
 If missing, the audio framework never loaded the `.so`. Verify the config was patched (`audio_effects.xml` under `/vendor/etc` and/or `/system/etc`):
